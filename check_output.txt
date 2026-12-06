@@ -1,67 +1,134 @@
 PC-005156 verification record
 
 Target: sublinear_frequency_obstruction
-Challenge Git blob: 6d56ca0999e099e56f956669d0e7b934748e31eb
+Verified source commit: d3d8d541c1aa8f04c9924b67a2be6d3b98899540
+Solution.lean Git blob: a0600a109b382dba047a70ab038e517068537e3e
 Solution.lean SHA-256: bc97da12fd4321e25707169b8f804f980473a56d507c61a3c9650f716a3e64d3
-Lean 4.35.0, Mathlib commit 56a005855ea17e0b0958f73ec801ae140b0a1679
-Pre-publication Lean compilation succeeded. Compiler output follows.
-https://github.com/wildfew/pc5156-floquet/actions/runs/47646660523
+Official Challenge.lean Git blob: 6d56ca0999e099e56f956669d0e7b934748e31eb
+Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+The official namespace was verified byte-for-byte against the updated task.
+The local reproduction uses the official target statement and exact model definitions with Mathlib imports taken from the submission.
+The GitHub runner could not create the bubblewrap network namespace; the Lean comparator ran in trusted-input mode.
+Standalone compilation and comparator kernel comparison both succeeded.
+Full GitHub Actions run: https://github.com/wildfew/pc5156-floquet/actions/runs/47647047945
+Official verdict: https://github.com/OpenRSI-Foundation/physics-commons/issues/263
 
-The preflight comparator attempt stopped because the test fixture omitted a Mathlib import.
-The repository workflow reruns the comparator on this submission with the corrected fixture.
-The official negative-target verdict is tracked in issue #263.
+Full comparator output
 
-'PC005156.universalNegativeTarget_of_negativeTarget' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PC005156.negativeTarget_of_linearCounterexamples' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PC005156.linearCounterexamples_of_homogeneousNormFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PC005156.negativeTarget_of_homogeneousNormFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PC005156.matrixEntry_norm_le_operatorNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PC005156.ActsOn.entry_eq_zero_of_diff_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PC005156.ActsOn.diagonal_eq_of_agrees_on_support' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PC005156.ActsOn.empty_eq_smul_one' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PC005156.centeredSum_norm_le_totalBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PC005156.offDiagonalWitness_le_siteBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PC005156.diagonalFlipWitness_le_twice_siteBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PC005156.noQuasiLocalLogarithm_of_matrixWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PC005156.ActsOn.mul_entry_eq_zero_of_diff_outside_union' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PC005156.ActsOn.commute_of_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PC005156.ActsOn.mul_union' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PC005156.ActsOn.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PC005156.ActsOn.commutator_union' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PC005156.isPropagator_of_continuous_rhs' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PC005156.isPropagator_of_continuous_hamiltonian' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PC005156.PauliChain.bondPath_anticommutes' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PC005156.PauliChain.bondPath_isComplement' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PC005156.PauliChain.skewBracket_chain_polarized_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PC005156.PauliChain.exists_complement_chainPulses' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PC005156.PauliChain.exists_polarized_chainPulses' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PC005156.Witness.endpoint_gap_of_factored_error' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PC005156.Witness.conjugation_path_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PC005156.Witness.weighted_double_commutator_le' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PC005156.Witness.hermitian_conjugation_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PC005156.Witness.sine_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PC005156.Witness.eventually_conjugation_edge_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PC005156.Witness.eventually_small_centered_error' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PC005156.Witness.resonant_tangent_contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
-Solution.lean:1877:12: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+WARNING: Sandbox disabled, this run is not trustworthy.
+Resolving dependencies
+Building Challenge
+⚠ [2820/2821] Built Challenge (1.5s)
+warning: Challenge.lean: imports `Mathlib.Analysis.CStarAlgebra.Matrix` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Challenge.lean: imports `Mathlib.Analysis.Normed.Algebra.Exponential` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Challenge.lean: imports `Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Challenge.lean: imports `Mathlib.Analysis.Complex.Exponential` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Challenge.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Challenge.lean: imports `Mathlib.Tactic.NormNum.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Challenge.lean: imports `Mathlib.Tactic.Positivity.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Challenge.lean: imports `Mathlib.Analysis.Calculus.Deriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Challenge.lean: imports `Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Challenge.lean: imports `Mathlib.Analysis.Calculus.Deriv.Slope` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Challenge.lean: imports `Mathlib.Analysis.SpecialFunctions.Exponential` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Challenge.lean: imports `Mathlib.Tactic.NoncommRing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Challenge.lean: imports `Mathlib.Data.Matrix.PEquiv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Challenge.lean: imports `Mathlib.Tactic.FinCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Challenge.lean: imports `Mathlib.Analysis.Calculus.MeanValue` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Challenge.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Challenge.lean: imports `Mathlib.Tactic.LinearCombination` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Challenge.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Challenge.lean: imports `Mathlib.Analysis.Normed.Algebra.MatrixExponential` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Challenge.lean: imports `Mathlib.Algebra.Order.ToIntervalMod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Challenge.lean: imports `Mathlib.Analysis.Calculus.Deriv.Comp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Challenge.lean: imports `Mathlib.Analysis.Calculus.Deriv.Mul` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Challenge.lean: imports `Mathlib.Analysis.Calculus.Deriv.Pow` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Challenge.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Challenge.lean:85:8: declaration uses `sorry`
+Build completed successfully (2821 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, sublinear_frequency_obstruction, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Solution
+⚠ [2820/2821] Built Solution (7.7s)
+warning: Solution.lean: imports `Mathlib.Analysis.CStarAlgebra.Matrix` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Solution.lean: imports `Mathlib.Analysis.Normed.Algebra.Exponential` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Solution.lean: imports `Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Solution.lean: imports `Mathlib.Analysis.Complex.Exponential` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Solution.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Solution.lean: imports `Mathlib.Tactic.NormNum.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Solution.lean: imports `Mathlib.Tactic.Positivity.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Solution.lean: imports `Mathlib.Analysis.Calculus.Deriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Solution.lean: imports `Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Solution.lean: imports `Mathlib.Analysis.Calculus.Deriv.Slope` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Solution.lean: imports `Mathlib.Analysis.SpecialFunctions.Exponential` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Solution.lean: imports `Mathlib.Tactic.NoncommRing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Solution.lean: imports `Mathlib.Data.Matrix.PEquiv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Solution.lean: imports `Mathlib.Tactic.FinCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Solution.lean: imports `Mathlib.Analysis.Calculus.MeanValue` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Solution.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Solution.lean: imports `Mathlib.Tactic.LinearCombination` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Solution.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Solution.lean: imports `Mathlib.Analysis.Normed.Algebra.MatrixExponential` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Solution.lean: imports `Mathlib.Algebra.Order.ToIntervalMod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Solution.lean: imports `Mathlib.Analysis.Calculus.Deriv.Comp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Solution.lean: imports `Mathlib.Analysis.Calculus.Deriv.Mul` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Solution.lean: imports `Mathlib.Analysis.Calculus.Deriv.Pow` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Solution.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: Solution.lean:100:0: 'PC005156.universalNegativeTarget_of_negativeTarget' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:178:0: 'PC005156.negativeTarget_of_linearCounterexamples' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:179:0: 'PC005156.linearCounterexamples_of_homogeneousNormFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:180:0: 'PC005156.negativeTarget_of_homogeneousNormFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:353:0: 'PC005156.matrixEntry_norm_le_operatorNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:354:0: 'PC005156.ActsOn.entry_eq_zero_of_diff_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:355:0: 'PC005156.ActsOn.diagonal_eq_of_agrees_on_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:356:0: 'PC005156.ActsOn.empty_eq_smul_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:357:0: 'PC005156.centeredSum_norm_le_totalBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:358:0: 'PC005156.offDiagonalWitness_le_siteBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:359:0: 'PC005156.diagonalFlipWitness_le_twice_siteBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:360:0: 'PC005156.noQuasiLocalLogarithm_of_matrixWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:542:0: 'PC005156.ActsOn.mul_entry_eq_zero_of_diff_outside_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:543:0: 'PC005156.ActsOn.commute_of_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:544:0: 'PC005156.ActsOn.mul_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:545:0: 'PC005156.ActsOn.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:546:0: 'PC005156.ActsOn.commutator_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:589:0: 'PC005156.isPropagator_of_continuous_rhs' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:590:0: 'PC005156.isPropagator_of_continuous_hamiltonian' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:1386:0: 'PC005156.PauliChain.bondPath_anticommutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:1387:0: 'PC005156.PauliChain.bondPath_isComplement' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:1388:0: 'PC005156.PauliChain.skewBracket_chain_polarized_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:1389:0: 'PC005156.PauliChain.exists_complement_chainPulses' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:1390:0: 'PC005156.PauliChain.exists_polarized_chainPulses' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:1823:0: 'PC005156.Witness.endpoint_gap_of_factored_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:1824:0: 'PC005156.Witness.conjugation_path_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:1825:0: 'PC005156.Witness.weighted_double_commutator_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:1826:0: 'PC005156.Witness.hermitian_conjugation_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:1827:0: 'PC005156.Witness.sine_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:1828:0: 'PC005156.Witness.eventually_conjugation_edge_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:1829:0: 'PC005156.Witness.eventually_small_centered_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:1830:0: 'PC005156.Witness.resonant_tangent_contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
+warning: Solution.lean:1877:12: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-Solution.lean:1877:12: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+warning: Solution.lean:1877:12: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-'PC005156.noQuasiLocalLogarithm_of_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PC005156.eventually_noQuasiLocalLogarithm_of_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PC005156.negativeTarget_of_resonantTangentDrives' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PC005156.OnSitePhase.diagonal_eq_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PC005156.OnSitePhase.polarized_phase_resonance' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PC005156.OnSitePhase.spin_flip_column' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PC005156.OnSitePhase.spin_flip_row' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PC005156.OnSitePhase.spin_flip_support' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PC005156.OnSitePhase.spin_flip_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PC005156.OnSitePhase.diagonal_edge_im' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PC005156.OnSitePhase.diagonal_edge_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PC005156.realizePulseSchedule' depends on axioms: [propext, Classical.choice, Quot.sound]
-'PC005156.resonantTangentDriveFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
-'no_uniform_sublinear_threshold_qubits_two_body' depends on axioms: [propext, Classical.choice, Quot.sound]
-'no_uniform_sublinear_threshold_all_dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]
-'sublinear_frequency_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:2026:0: 'PC005156.noQuasiLocalLogarithm_of_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:2027:0: 'PC005156.eventually_noQuasiLocalLogarithm_of_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:2028:0: 'PC005156.negativeTarget_of_resonantTangentDrives' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:2183:0: 'PC005156.OnSitePhase.diagonal_eq_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:2184:0: 'PC005156.OnSitePhase.polarized_phase_resonance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:2185:0: 'PC005156.OnSitePhase.spin_flip_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:2186:0: 'PC005156.OnSitePhase.spin_flip_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:2187:0: 'PC005156.OnSitePhase.spin_flip_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:2188:0: 'PC005156.OnSitePhase.spin_flip_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:2189:0: 'PC005156.OnSitePhase.diagonal_edge_im' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:2190:0: 'PC005156.OnSitePhase.diagonal_edge_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:2578:0: 'PC005156.realizePulseSchedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:2902:0: 'PC005156.resonantTangentDriveFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:2919:0: 'no_uniform_sublinear_threshold_qubits_two_body' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:2920:0: 'no_uniform_sublinear_threshold_all_dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Solution.lean:2928:0: 'sublinear_frequency_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2821 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, sublinear_frequency_obstruction, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+Comparator exit code: 0
