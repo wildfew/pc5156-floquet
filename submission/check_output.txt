@@ -1,0 +1,28 @@
+PC-005156 isolated submission check
+
+Input layout
+Only the public submission folder was copied into an isolated directory.
+The Lean build used the authorized original challenge and the preinstalled
+Lean 4.36.0 / Mathlib toolchain.
+
+Current registered official V1 precheck
+The original entry point read the copied submission directory. This is its
+complete JSON output. It stopped before invoking the affirmative comparator.
+
+{"valid": false, "level": null, "milestone": null, "score": null, "message": "missing submission\\Solution.lean"}
+
+Independent standalone negative proof check
+The builder produced the following SHA-256, identical to the previously
+kernel-replayed standalone file.
+
+50c8063077d54546951d52c6a07cb2ec427d28224bc99fcfcf57afa0c37c9367
+
+Selected machine output from the fresh build and replay
+
+'no_uniform_sublinear_threshold_qubits_two_body' depends on axioms: [propext, Classical.choice, Quot.sound]
+'no_uniform_sublinear_threshold_all_dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Solution
+Isolated Lean build and replay: exit 0.
+
+The negative proof has a local kernel check. The official negative verdict
+requires a registered negative comparator target.

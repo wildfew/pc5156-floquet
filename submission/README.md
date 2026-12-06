@@ -4,21 +4,25 @@ Qiwei Zhang
 
 ## Result
 
-The complete Lean proof establishes `¬ PC005156.UniformSublinearThreshold 2 2`. Two-level sites and a body bound of two suffice to refute the universal sublinear threshold in the official definitions. The [paper](../paper.md) gives the analytical result and the sharp worst-case threshold, including the sufficient direction.
+The complete Lean proof establishes `¬ PC005156.UniformSublinearThreshold 2 2`. Two-level sites and a body bound of two suffice to refute the universal sublinear threshold under the official definitions. The [paper](../paper.md) also proves the sharp worst-case threshold, including its sufficient direction.
 
-- [Solution.lean](../lean/Solution.lean) is the entry point for the complete modular proof.
-- [Reproduction](../lean/README.md) uses an authorized local copy of the official definition file. [Validation](../lean/VALIDATION.md) and the [Lean output](../lean/AXIOMS.txt) record the successful Lean 4.36.0 compilation and kernel replay.
-- [Official checker output](../check_output.txt) records the input precheck on the initial manuscript submission. The registered official target is affirmative. The negative proof still needs an official target and verdict.
-- The [work log](../log.md#lean-formalization-and-submission) records the formalization, tools, and observed outcomes.
+- [Proof entry point](lean/Solution.lean) and all authored Lean dependencies are present in this folder.
+- [Local validation](lean/VALIDATION.md) and [Lean axiom output](lean/AXIOMS.txt) record a successful compilation and kernel replay on Lean 4.36.0.
+- [Checker record](check_output.txt) distinguishes the original official input precheck, the input precheck for this folder, and the local proof result.
+- [Redacted Codex trajectory](trace/README.md) · [Tool activity](trace/tool-activity.jsonl) · [Research log](../log.md)
 
-## Generate the single-file proof
+## Build the single-file proof offline
 
-Run from the repository root with Python 3.10 or newer. Use an authorized local `Challenge.lean` from [the original task revision](https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-tasks/tree/d27b2359ba5cd1c8291485ee6e480ddabbf9a15a/tasks/PC-005156).
+From this folder use Python 3.10 or later and an authorized local copy of `Challenge.lean` from [the original task revision](https://huggingface.co/datasets/OpenPhysics-Bench/physics-commons-tasks/tree/d27b2359ba5cd1c8291485ee6e480ddabbf9a15a/tasks/PC-005156). The build uses only files in this folder and the authorized challenge file.
 
 ```sh
 python scripts/build-standalone.py --challenge /path/to/Challenge.lean --output ../local-pc005156/Solution.lean
 ```
 
-The generated file includes the official definition bodies and belongs in the authorized review environment. Its SHA-256 is `50c8063077d54546951d52c6a07cb2ec427d28224bc99fcfcf57afa0c37c9367` for this source set. That matches the standalone proof compiled and kernel-replayed on Lean 4.36.0. The proposed negative target is `no_uniform_sublinear_threshold_qubits_two_body`.
+The output SHA-256 is `50c8063077d54546951d52c6a07cb2ec427d28224bc99fcfcf57afa0c37c9367`. It matches the standalone file compiled and kernel-replayed locally in Lean 4.36.0. The generated file includes the official definition bodies and belongs in the authorized review environment. Reviewers can also use the [bundled modular checker](lean/README.md) with a prebuilt local Lean 4.36.0 and Mathlib installation.
+
+## Registered checker scope
+
+The current V1 comparator expects a standalone file proving the **affirmative** declaration `sublinear_frequency_quasi_local_logarithm`. This packet supplies the **negative** declaration `no_uniform_sublinear_threshold_qubits_two_body` for review. The current V1 precheck does not build this packet or read its Markdown. A negative target and its accepted toolchain remain pending maintainer confirmation.
 
 [Physics Commons submission #263](https://github.com/OpenRSI-Foundation/physics-commons/issues/263)

@@ -4,7 +4,7 @@ Qiwei Zhang
 
 [English](#english) · [中文](#中文) · [Reproduce the checks](#reproduce-the-checks)
 
-[Submission packet and single-file Lean build](submission/README.md)
+[Submission packet and single-file Lean build](submission/README.md) · [Redacted Codex trajectory](submission/trace/README.md)
 
 ## English
 
