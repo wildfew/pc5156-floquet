@@ -1,0 +1,68 @@
+name: PC-005156 negative-target comparator
+
+on:
+  workflow_dispatch:
+    inputs:
+      candidate:
+        description: Gzip and base64 encoded Solution.lean for a pre-publication check
+        required: false
+        type: string
+  push:
+    branches: [main]
+    paths:
+      - submission/Solution.lean
+      - lean-toolchain
+
+permissions: {}
+
+jobs:
+  comparator:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - name: Fetch the verification tools and load the selected proof
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/pc005156-comparator-inputs" "$GITHUB_WORKSPACE/comparator-logs"
+          cd "$RUNNER_TEMP/pc005156-comparator-inputs"
+          raw_commit="https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${GITHUB_SHA}"
+          for path in lean-toolchain scripts/build-negative-fixture.py scripts/verify-negative-comparator.sh; do
+            curl --fail --silent --show-error --location --retry 3 "$raw_commit/$path" --output "${path##*/}"
+          done
+          python3 - <<'PY'
+          import base64
+          import gzip
+          import json
+          import os
+          from pathlib import Path
+
+          event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
+          candidate = (event.get("inputs") or {}).get("candidate")
+          if candidate:
+              Path("Solution.lean").write_bytes(gzip.decompress(base64.b64decode(candidate, validate=True)))
+          PY
+          if [[ -f Solution.lean ]]; then
+            printf 'Input: explicitly supplied pre-publication candidate\n'
+          else
+            curl --fail --silent --show-error --location --retry 3 \
+              "$raw_commit/submission/Solution.lean" --output Solution.lean
+            printf 'Submission commit: %s\n' "$GITHUB_SHA"
+          fi | tee "$GITHUB_WORKSPACE/comparator-logs/setup.txt"
+          git hash-object Solution.lean | sed 's/^/Solution.lean Git blob: /' | tee -a "$GITHUB_WORKSPACE/comparator-logs/setup.txt"
+
+      - name: Run Lean 4.35.0 comparator with bubblewrap
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/pc005156-comparator-inputs"
+          bash verify-negative-comparator.sh Solution.lean lean-toolchain "$PWD" 2>&1 \
+            | tee "$GITHUB_WORKSPACE/comparator-logs/run.txt"
+
+      - name: Save comparator logs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: pc-005156-lean-4.35.0-negative-comparator
+          path: comparator-logs/
+          retention-days: 30
