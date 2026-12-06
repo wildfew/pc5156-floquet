@@ -192,11 +192,11 @@ private theorem eventually_wordSchedule_budget {N : ℕ} (T : ℝ) (hT : 0 < T)
   have hClose : ∀ᶠ ε in 𝓝[>] (0 : ℝ), ε < T / (6 * (m + 1)) :=
     eventually_nhdsWithin_of_eventually_nhds (gt_mem_nhds hδ)
   filter_upwards [self_mem_nhdsWithin (a := (0 : ℝ)) (s := Set.Ioi 0), hClose] with ε hε hSmall
+  change 0 < ε at hε
   refine ⟨hε, ?_⟩
   rw [List.map_cons, List.sum_cons, wordSchedule_duration]
   change 3 * T / 4 + m * (3 / 2 * ε) ≤ T
   have hSmallMul := (lt_div_iff₀ hden).mp hSmall
-  change 0 < ε at hε
   nlinarith
 
 private theorem resonantTangentDrive_of_phase {N : ℕ} {T : ℝ} (hN : 0 < N)
