@@ -49,7 +49,8 @@ def prepare(submission: Path, project: Path) -> None:
     if not set(DEFINITION_IMPORTS).issubset(solution_imports):
         raise ValueError("Standalone submission is missing a required Mathlib import.")
 
-    challenge_imports = "\n".join(f"import {module}" for module in DEFINITION_IMPORTS)
+    # The authorized namespace needs the same Mathlib notation and instances as the proof.
+    challenge_imports = "\n".join(f"import {module}" for module in solution_imports)
     challenge = (
         f"{challenge_imports}\n\nsection\n\n{body}\n\nend\n\n"
         f"theorem {TARGET} :\n    {TARGET_STATEMENT} := by\n  sorry\n"

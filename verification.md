@@ -1,6 +1,6 @@
 # Verification
 
-The submitted negative proof for PC-005156 compiles on Lean 4.35.0 with Mathlib v4.35.0. The registered official comparator still targets the affirmative statement. The notes below document the earlier numerical and access checks. [Current compiler output](check_output.txt) · [Reproduction](README.md#reproduce-the-checks)
+The submitted proof of `sublinear_frequency_obstruction` uses the official PC-005156 definitions and compiles on Lean 4.35.0 with Mathlib v4.35.0. The notes below document the earlier numerical and access checks. [Current compiler output](check_output.txt) · [Reproduction](README.md#reproduce-the-checks)
 
 ## Reproduce the exact arithmetic checks
 

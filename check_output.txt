@@ -1,21 +1,16 @@
-PC-005156 checker and Lean compilation records
+PC-005156 verification record
 
-Official Physics Commons checker
-Attempt 2 checked the earlier d6a4f0974ae3 submission and reported a rewrite error.
-https://github.com/OpenRSI-Foundation/physics-commons/issues/263#issuecomment-7455725428
-The current official target remains the affirmative sublinear_frequency_quasi_local_logarithm.
-The revised submission passed the registered checker file and text checks locally. Full local wrapper output:
-{"valid": false, "level": null, "milestone": null, "score": null, "message": "Lean environment not found at /opt/lean-env"}
+Target: sublinear_frequency_obstruction
+Challenge Git blob: 6d56ca0999e099e56f956669d0e7b934748e31eb
+Solution.lean SHA-256: bc97da12fd4321e25707169b8f804f980473a56d507c61a3c9650f716a3e64d3
+Lean 4.35.0, Mathlib commit 56a005855ea17e0b0958f73ec801ae140b0a1679
+Pre-publication Lean compilation succeeded. Compiler output follows.
+https://github.com/wildfew/pc5156-floquet/actions/runs/47646660523
 
-Independent Lean 4.35.0 check of the revised submission
-SHA-256 of submission/Solution.lean: 0693a07278241ba0ded102c09444d55fffdb466486445098984d1180808ff4c0
-The same file bytes are used in this submission. Full compiler output follows.
-https://github.com/wildfew/pc5156-floquet/actions/runs/47640802916
+The preflight comparator attempt stopped because the test fixture omitted a Mathlib import.
+The repository workflow reruns the comparator on this submission with the corrected fixture.
+The official negative-target verdict is tracked in issue #263.
 
-Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
-Mathlib commit: 56a005855ea17e0b0958f73ec801ae140b0a1679
-Submission commit: e46f69b4b823a516645ce55577d91b1c8c12511e
-Solution.lean Git blob: 096a5906a938e41e26562f7dde19494652397c4f
 'PC005156.universalNegativeTarget_of_negativeTarget' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PC005156.negativeTarget_of_linearCounterexamples' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PC005156.linearCounterexamples_of_homogeneousNormFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -48,10 +43,10 @@ Solution.lean Git blob: 096a5906a938e41e26562f7dde19494652397c4f
 'PC005156.Witness.eventually_conjugation_edge_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PC005156.Witness.eventually_small_centered_error' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PC005156.Witness.resonant_tangent_contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
-Solution.lean:1891:12: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+Solution.lean:1877:12: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-Solution.lean:1891:12: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+Solution.lean:1877:12: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
 'PC005156.noQuasiLocalLogarithm_of_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -69,4 +64,4 @@ Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus fa
 'PC005156.resonantTangentDriveFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
 'no_uniform_sublinear_threshold_qubits_two_body' depends on axioms: [propext, Classical.choice, Quot.sound]
 'no_uniform_sublinear_threshold_all_dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]
-Lean exit code: 0
+'sublinear_frequency_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]

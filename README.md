@@ -16,7 +16,7 @@ A homogeneous-field construction removes the site-by-site binary tuning. For $N\
 
 The main obstruction and its explicit pulse version choose waveforms for each size and can require extremely small pulse areas. Their stability guarantees are for each finite system. Fixed single-tone drives, size-independent bandwidth restrictions and typical heating behavior remain separate questions. The result concerns the exact period map on the full Hilbert space. [Main manuscript](paper.md) · [Explicit pulse construction](constructive.md) · [Source notes](sources.md)
 
-Lean 4.35.0 with Mathlib v4.35.0 compiled the submitted negative proof for two-level sites and two-body terms, including the periodic pulse schedule and its exact propagator. The official comparator currently registers the affirmative existence statement. Registration of the negative target is pending. [Compiler output](check_output.txt) · [Physics Commons submission](https://github.com/OpenRSI-Foundation/physics-commons/issues/263)
+Lean 4.35.0 with Mathlib v4.35.0 compiled the submitted proof of the registered negative target `sublinear_frequency_obstruction`. The proof uses the definitions from the official challenge and takes `d = k = 2`. [Compiler output](check_output.txt) · [Physics Commons checker update](https://github.com/OpenRSI-Foundation/physics-commons/issues/263#issuecomment-7456829020)
 
 Codex coordinated GPT-6.2 Sol subagents at high reasoning effort for the original research, the revision, and the Lean formalization. The research log records the initial mathematical and numerical work. [Research log](log.md)
 
@@ -30,13 +30,13 @@ Codex coordinated GPT-6.2 Sol subagents at high reasoning effort for the origina
 
 主反例及其显式脉冲版本按系统尺寸选择驱动，可能需要很小的脉冲面积。稳定性估计针对给定有限系统。固定单频驱动、与尺寸无关的带宽约束以及典型热化行为仍是独立问题。本文研究整个希尔伯特空间上的精确周期传播子。[显式脉冲构造](constructive.md) · [文献说明](sources.md)
 
-二能级格点和二体相互作用的完整否定证明已通过 Lean 4.35.0 和 Mathlib v4.35.0 编译，包含周期脉冲及其精确传播子。官方校验器目前登记的是肯定命题，否定校验目标待维护者登记。[编译输出](check_output.txt) · [Physics Commons 投稿](https://github.com/OpenRSI-Foundation/physics-commons/issues/263)
+递交文件在官方定义下以 `d = k = 2` 证明已登记的否定命题 `sublinear_frequency_obstruction`，并已通过 Lean 4.35.0 和 Mathlib v4.35.0 编译。[编译输出](check_output.txt) · [Physics Commons 校验器更新](https://github.com/OpenRSI-Foundation/physics-commons/issues/263#issuecomment-7456829020)
 
 原始研究、修订和 Lean 形式化使用了高推理强度的 GPT-6.2 Sol 子代理。[研究日志](log.md)
 
 ## Reproduce the checks
 
-Physics Commons reads [`submission/Solution.lean`](submission/Solution.lean). The directory contains one standalone source file with the theorem `no_uniform_sublinear_threshold_all_dimensions`. The checked file has SHA-256 `0693a07278241ba0ded102c09444d55fffdb466486445098984d1180808ff4c0`. With the Lean version in [lean-toolchain](lean-toolchain) available through Elan, reproduce the standalone build from the repository root as follows.
+Physics Commons reads [`submission/Solution.lean`](submission/Solution.lean). The directory contains one standalone source file with the registered theorem `sublinear_frequency_obstruction`. The checked file has SHA-256 `bc97da12fd4321e25707169b8f804f980473a56d507c61a3c9650f716a3e64d3`. With the Lean version in [lean-toolchain](lean-toolchain) available through Elan, reproduce the standalone build from the repository root as follows.
 
 ```sh
 git clone --depth 1 --branch v4.35.0 https://github.com/leanprover-community/mathlib4.git mathlib-4.35.0
@@ -45,7 +45,7 @@ lake exe cache get
 lake env lean ../submission/Solution.lean
 ```
 
-The public proof defines its model independently. Reviewers with an authorized copy of `Challenge.lean` can use the separate [modular audit and single-file builder](lean/README.md) to compare it with the official task definitions. [GitHub Actions workflow](.github/workflows/pc005156-lean435.yml) · [Full compiler output](check_output.txt) · [Sources](sources.md)
+The public proof reproduces the official `PC005156` namespace as requested by the maintainers. Reviewers with the updated `Challenge.lean` can regenerate the file with `python scripts/build-standalone.py --challenge /path/to/Challenge.lean --output /path/to/Solution.lean`. The comparator workflow uses `lake comparator` with the registered negative theorem and the three allowed axioms. It constructs its challenge from the separately checked definition digest and target statement. [GitHub Actions comparator](.github/workflows/pc005156-negative-comparator.yml) · [Compiler output](check_output.txt) · [Sources](sources.md)
 
 From the repository root, use Python 3.10 or later. Both commands use the standard library. 在仓库根目录运行。两项检查仅使用 Python 标准库。
 

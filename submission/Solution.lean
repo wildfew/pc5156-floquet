@@ -30,66 +30,53 @@ open scoped BigOperators Matrix.Norms.L2Operator Topology
 
 namespace PC005156
 
-abbrev Configuration (sites levels : Nat) := (i : Fin sites) → Fin levels
+abbrev Configuration (N d : ℕ) := Fin N → Fin d
+abbrev Operator (N d : ℕ) := Matrix (Configuration N d) (Configuration N d) ℂ
 
-abbrev Operator (sites levels : Nat) :=
-  Matrix (Configuration sites levels) (Configuration sites levels) Complex
-
-/-- A local operator acts by a single kernel on the selected sites. The identity
-on the remaining sites supplies the entrywise matching condition. -/
-def ActsOn {N d : Nat} (sites : Finset (Fin N)) (M : Operator N d) : Prop := by
+/-- A supported operator is a matrix on `X` tensored with identity on its complement. -/
+def ActsOn {N d : ℕ} (X : Finset (Fin N)) (A : Operator N d) : Prop := by
   classical
-  let restrict (a : Configuration N d) (i : {j : Fin N // j ∈ sites}) : Fin d := a i.1
-  exact ∃ K : Matrix (_ → Fin d) (_ → Fin d) Complex,
-    ∀ (a b : Configuration N d), M a b =
-      if ∀ i, i ∉ sites → a i = b i then K (restrict a) (restrict b) else 0
+  let LocalConfiguration := {i : Fin N // i ∈ X} → Fin d
+  exact ∃ localMatrix : Matrix LocalConfiguration LocalConfiguration ℂ, ∀ a b,
+    A a b = if ∀ i : Fin N, i ∉ X → a i = b i then
+      localMatrix (fun i => a i.val) (fun i => b i.val)
+    else 0
 
-def totalHamiltonian {N d : Nat}
-    (interaction : Finset (Fin N) → Real → Operator N d) (time : Real) : Operator N d :=
-  Finset.univ.sum (fun support => interaction support time)
+def totalHamiltonian {N d : ℕ} (terms : Finset (Fin N) → ℝ → Operator N d)
+    (t : ℝ) : Operator N d :=
+  ∑ X, terms X t
 
-structure LocalDrive (N d k : Nat) (T J : Real) where
-  terms : Finset (Fin N) → Real → Operator N d
-  supported : ∀ support time, ActsOn support (terms support time)
-  fewBody : ∀ support time, k < support.card → terms support time = 0
-  localBound : ∀ (site : Fin N) (time : Real),
-    Finset.univ.sum (fun support => if site ∈ support then ‖terms support time‖ else 0) ≤ J
-  hermitian : ∀ time, Matrix.IsHermitian (totalHamiltonian terms time)
+structure LocalDrive (N d k : ℕ) (T J : ℝ) where
+  terms : Finset (Fin N) → ℝ → Operator N d
+  supported : ∀ X t, ActsOn X (terms X t)
+  fewBody : ∀ X t, k < X.card → terms X t = 0
+  localBound : ∀ (i : Fin N) (t : ℝ),
+    (∑ X : Finset (Fin N), if i ∈ X then ‖terms X t‖ else 0) ≤ J
+  hermitian : ∀ t, (totalHamiltonian terms t).IsHermitian
   periodic : Function.Periodic (totalHamiltonian terms) T
-  integrable : IntervalIntegrable (totalHamiltonian terms) MeasureTheory.volume 0 T
+  integrable : IntervalIntegrable (totalHamiltonian terms) volume 0 T
 
-/-- The period map is the value at the final time of the integral evolution. -/
-def IsPropagator {N d : Nat} (generator path : Real → Operator N d) (period : Real) : Prop :=
-  let timeWindow := Set.Icc (0 : Real) period
-  let velocity := fun time : Real => (-Complex.I) • (generator time * path time)
-  let integralEquation := fun time : Real =>
-    path time = 1 + ∫ u in (0 : Real)..time, velocity u
-  ContinuousOn path timeWindow ∧
-    IntervalIntegrable velocity MeasureTheory.volume 0 period ∧
-      ∀ time ∈ timeWindow, integralEquation time
+/-- Schrödinger evolution from the identity, in integral form on one period. -/
+def IsPropagator {N d : ℕ} (H U : ℝ → Operator N d) (T : ℝ) : Prop :=
+  let rhs := fun s => (-Complex.I) • (H s * U s)
+  ContinuousOn U (Set.Icc 0 T) ∧ IntervalIntegrable rhs volume 0 T ∧
+    ∀ t ∈ Set.Icc (0 : ℝ) T, U t = 1 + ∫ s in (0 : ℝ)..t, rhs s
 
-def HasQuasiLocalLogarithm {N d : Nat} (periodMap : Operator N d)
-    (period weight budget : Real) : Prop :=
-  let localCost := fun (parts : Finset (Fin N) → Operator N d) (site : Fin N) =>
-    Finset.univ.sum fun support =>
-      if site ∈ support then Real.exp (weight * (support.card : Real)) * ‖parts support‖ else 0
-  ∃ staticGenerator : Operator N d, Matrix.IsHermitian staticGenerator ∧
-    NormedSpace.exp ((-(period : Complex) * Complex.I) • staticGenerator) = periodMap ∧
-      ∃ parts : Finset (Fin N) → Operator N d,
-        (∀ support, ActsOn support (parts support)) ∧
-          staticGenerator = Finset.univ.sum parts ∧ ∀ site, localCost parts site ≤ budget
+def HasQuasiLocalLogarithm {N d : ℕ} (U : Operator N d) (T κ B : ℝ) : Prop :=
+  ∃ K : Operator N d, K.IsHermitian ∧ NormedSpace.exp ((-(T : ℂ) * Complex.I) • K) = U ∧
+    ∃ terms : Finset (Fin N) → Operator N d,
+      (∀ X, ActsOn X (terms X)) ∧ K = (∑ X, terms X) ∧
+        ∀ i : Fin N,
+          (∑ X : Finset (Fin N), if i ∈ X then Real.exp (κ * (X.card : ℝ)) * ‖terms X‖ else 0) ≤ B
 
-def UniformSublinearThreshold (d k : Nat) : Prop :=
-  let works (threshold : Nat → Real) (constant weight : Real) :=
-    ∀ (sites : Nat) (strength period : Real),
-      0 < sites → 0 ≤ strength → 0 < period → strength * threshold sites ≤ period⁻¹ →
-        ∀ (drive : LocalDrive sites d k period strength) (evolution : Real → Operator sites d),
-          IsPropagator (totalHamiltonian drive.terms) evolution period →
-            HasQuasiLocalLogarithm (evolution period) period weight (constant * strength)
-  ∃ (threshold : Nat → Real) (constant weight : Real),
-    (∀ sites, 0 ≤ threshold sites) ∧ 0 < constant ∧ 0 < weight ∧
-      Tendsto (fun sites => threshold sites / (sites : Real)) atTop (𝓝 0) ∧
-        works threshold constant weight
+def UniformSublinearThreshold (d k : ℕ) : Prop :=
+  ∃ (f : ℕ → ℝ) (C κ : ℝ),
+    (∀ N, 0 ≤ f N) ∧ 0 < C ∧ 0 < κ ∧
+    Tendsto (fun N => f N / (N : ℝ)) atTop (𝓝 0) ∧
+      ∀ (N : ℕ) (J T : ℝ), 0 < N → 0 ≤ J → 0 < T → J * f N ≤ T⁻¹ →
+        ∀ (drive : LocalDrive N d k T J) (U : ℝ → Operator N d),
+          IsPropagator (totalHamiltonian drive.terms) U T →
+            HasQuasiLocalLogarithm (U T) T κ (C * J)
 
 end PC005156
 
@@ -392,8 +379,7 @@ private theorem ActsOn.entry_eq_of_restrictions {N d : ℕ}
     funext fun i => hac i.val i.property
   have hr : (fun i : {i : Fin N // i ∈ X} => b i.val) = fun i => e i.val :=
     funext fun i => hbe i.val i.property
-  rw [hL a b, hL c e, ite_eq_left hab, ite_eq_left hce]
-  exact congrArg₂ (fun row col => L row col) hl hr
+  rw [hL a b, hL c e, ite_eq_left hab, ite_eq_left hce, hl, hr]
 
 theorem ActsOn.mul_entry_eq_zero_of_diff_outside_union {N d : ℕ}
     {X Y : Finset (Fin N)} {A B : Operator N d} (hA : ActsOn X A) (hB : ActsOn Y B)
@@ -2934,3 +2920,9 @@ theorem no_uniform_sublinear_threshold_all_dimensions :
 #print axioms no_uniform_sublinear_threshold_all_dimensions
 
 end
+
+theorem sublinear_frequency_obstruction :
+    ∃ d k : ℕ, 0 < d ∧ ¬ PC005156.UniformSublinearThreshold d k :=
+  ⟨2, 2, by decide, no_uniform_sublinear_threshold_qubits_two_body⟩
+
+#print axioms sublinear_frequency_obstruction

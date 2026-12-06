@@ -65,7 +65,7 @@ jobs:
           set -e
           printf 'Lean exit code: %s\n' "$lean_status" | tee -a "$GITHUB_WORKSPACE/check-logs/compile.txt"
           test "$lean_status" -eq 0
-          for theorem in no_uniform_sublinear_threshold_qubits_two_body no_uniform_sublinear_threshold_all_dimensions; do
+          for theorem in sublinear_frequency_obstruction no_uniform_sublinear_threshold_qubits_two_body no_uniform_sublinear_threshold_all_dimensions; do
             grep -Fx "'$theorem' depends on axioms: [propext, Classical.choice, Quot.sound]" \
               "$GITHUB_WORKSPACE/check-logs/compile.txt"
           done
