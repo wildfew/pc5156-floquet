@@ -1,0 +1,71 @@
+name: PC-005156 Lean 4.35.0 compatibility
+
+on:
+  push:
+    branches: [verify/pc-005156-lean435]
+
+permissions:
+  contents: read
+
+jobs:
+  compile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Fetch the public submission and pinned Mathlib
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$GITHUB_WORKSPACE/check-logs"
+          exec > >(tee "$GITHUB_WORKSPACE/check-logs/setup.txt") 2>&1
+          cd "$GITHUB_WORKSPACE"
+          git clone --depth 1 --branch v4.35.0 https://github.com/leanprover-community/mathlib4.git mathlib
+          test "$(git -C mathlib rev-parse HEAD)" = '56a005855ea17e0b0958f73ec801ae140b0a1679'
+          test "$(cat mathlib/lean-toolchain)" = 'leanprover/lean4:v4.35.0'
+          curl --fail --silent --show-error --location --retry 3 \
+            https://raw.githubusercontent.com/wildfew/pc5156-floquet/d6a4f0974ae388ce922b3523c239fcee75905802/submission/Solution.lean \
+            --output mathlib/Solution.lean
+          test "$(git hash-object mathlib/Solution.lean)" = '9de21eabd6cf6d1e33908575571f557e08625b9d'
+          curl --fail --silent --show-error --location --retry 3 \
+            https://raw.githubusercontent.com/leanprover/elan/v4.5.0/elan-init.sh \
+            --output "${RUNNER_TEMP}/pc005156-elan-init.sh"
+          export ELAN_HOME="${RUNNER_TEMP}/pc005156-elan"
+          sh "${RUNNER_TEMP}/pc005156-elan-init.sh" --no-modify-path --default-toolchain none -y
+          echo "ELAN_HOME=$ELAN_HOME" >> "$GITHUB_ENV"
+          echo "$ELAN_HOME/bin" >> "$GITHUB_PATH"
+
+      - name: Load compiled Mathlib dependencies
+        shell: bash
+        working-directory: mathlib
+        run: |
+          set -euo pipefail
+          exec > >(tee "$GITHUB_WORKSPACE/check-logs/dependencies.txt") 2>&1
+          lean --version
+          mapfile -t modules < <(awk '/^import / {print $2}' Solution.lean)
+          lake exe cache get "${modules[@]}"
+
+      - name: Compile the exact public file and record the Lean exit code
+        shell: bash
+        working-directory: mathlib
+        run: |
+          set -euo pipefail
+          {
+            lean --version
+            printf 'Mathlib commit: %s\n' "$(git rev-parse HEAD)"
+            printf 'Submission commit: d6a4f0974ae388ce922b3523c239fcee75905802\n'
+            printf 'Solution.lean Git blob: %s\n' "$(git hash-object Solution.lean)"
+          } | tee "$GITHUB_WORKSPACE/check-logs/compile.txt"
+          set +e
+          lake env lean Solution.lean 2>&1 | tee -a "$GITHUB_WORKSPACE/check-logs/compile.txt"
+          lean_status=${PIPESTATUS[0]}
+          set -e
+          printf 'Lean exit code: %s\n' "$lean_status" | tee -a "$GITHUB_WORKSPACE/check-logs/compile.txt"
+          exit "$lean_status"
+
+      - name: Save diagnostics even when compilation fails
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: pc-005156-lean-4.35.0-logs
+          path: check-logs/
+          retention-days: 30
