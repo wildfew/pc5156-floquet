@@ -51,7 +51,7 @@ jobs:
           fi | tee "$GITHUB_WORKSPACE/comparator-logs/setup.txt"
           git hash-object Solution.lean | sed 's/^/Solution.lean Git blob: /' | tee -a "$GITHUB_WORKSPACE/comparator-logs/setup.txt"
 
-      - name: Run Lean 4.35.0 comparator with bubblewrap
+      - name: Compile and run the Lean 4.35.0 comparator
         shell: bash
         run: |
           set -euo pipefail

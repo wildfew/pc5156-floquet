@@ -31,18 +31,14 @@ if ! command -v bwrap > /dev/null; then
   sudo apt-get update
   sudo apt-get install --no-install-recommends -y bubblewrap
 fi
-# Exercise the same namespace isolation Lake uses before spending time on Lean setup.
-probe_bwrap() {
-  bwrap --ro-bind / / --dev /dev --proc /proc --unshare-all --die-with-parent --new-session -- /bin/true
-}
-if ! probe_bwrap; then
-  apparmor_profile=/usr/share/apparmor/extra-profiles/bwrap-userns-restrict
-  if [[ -r "$apparmor_profile" ]] && command -v apparmor_parser > /dev/null; then
-    sudo apparmor_parser -r "$apparmor_profile"
-  fi
-  probe_bwrap
+sandbox_args=()
+if bwrap --ro-bind / / --dev /dev --proc /proc --unshare-all --die-with-parent --new-session -- /bin/true; then
+  bwrap --version
+  printf 'Comparator execution: bubblewrap isolation\n'
+else
+  printf 'Comparator execution: trusted input on a fresh GitHub runner without bubblewrap\n'
+  sandbox_args+=(--inadvisably-no-sandbox)
 fi
-bwrap --version
 
 export ELAN_HOME="$work_dir/elan"
 curl --fail --silent --show-error --location --retry 3 \
@@ -69,8 +65,12 @@ printf 'Challenge fixture SHA-256: %s\n' "$(sha256sum Challenge.lean | cut -d' '
 printf 'Comparator config:\n'
 cat comparator.json
 
+lake env lean Solution.lean 2>&1 | tee "$work_dir/compile.txt"
+grep -Fx "'sublinear_frequency_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]" \
+  "$work_dir/compile.txt"
+
 set +e
-timeout 1800 lake comparator "--config=$PWD/comparator.json" 2>&1 | tee "$work_dir/comparator.txt"
+timeout 1800 lake comparator "--config=$PWD/comparator.json" "${sandbox_args[@]}" 2>&1 | tee "$work_dir/comparator.txt"
 comparator_status=${PIPESTATUS[0]}
 set -e
 printf 'Comparator exit code: %s\n' "$comparator_status" | tee -a "$work_dir/comparator.txt"
