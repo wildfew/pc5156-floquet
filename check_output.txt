@@ -1,0 +1,15 @@
+PC-005156 checker record
+
+Official V1 input precheck on the initial manuscript submission
+The checker stopped before kernel comparison. The registered target is affirmative.
+
+{"valid": false, "level": null, "milestone": null, "score": null, "message": "missing ../pc5156-floquet\\Solution.lean"}
+
+Local Lean 4.36.0 check of the subsequent complete negative proof
+All 14 authored modules and the locally generated official definitions passed compilation and kernel replay.
+
+'no_uniform_sublinear_threshold_qubits_two_body' depends on axioms: [propext, Classical.choice, Quot.sound]
+'no_uniform_sublinear_threshold_all_dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+See lean/VALIDATION.md and lean/AXIOMS.txt for the local results.
+An official negative verdict is pending registration of the corresponding target.

@@ -33,3 +33,11 @@ python scripts/verify_upper.py
 ```
 
 The exact arithmetic and constructive pulse replay use Python’s standard library. The homogeneous-drive checks require NumPy. The upper-bound exploratory checks use NumPy and SciPy. Codex coordinated three GPT-6.2 Sol agents at high reasoning effort in the original work and three in the same configuration in the review revision. [Commands, output, and verification scope](verification.md)
+
+## Lean formalization and submission
+
+1. Submitted the written argument and the reproducible computations to [issue #263](https://github.com/OpenRSI-Foundation/physics-commons/issues/263). The issue's title and Problem field use `PC-005156`. The automatic intake reported a lookup failure under the public short number `PC-5156`.
+2. Downloaded the official V1 task through authorized access. Ran its Python entry point on the original manuscript directory. It stopped before Lean comparison and reported a missing `Solution.lean`. The V1 target is affirmative and the written solution gives a counterexample. [Input precheck](check_output.txt)
+3. Formalized the negative answer using the official definitions. Codex coordinated GPT-6.2 Sol agents at high reasoning effort for the Pauli word, on-site phase, exact periodic propagator, and lower-bound arguments. The Lean 4.36.0 portable build replayed all 14 authored modules and the generated official definitions. The independent single-file layout also compiled and replayed. [Verification results](lean/VALIDATION.md) · [Axiom output](lean/AXIOMS.txt)
+4. Published the formal proof and asked for review and a registered negative target in the [proof update](https://github.com/OpenRSI-Foundation/physics-commons/issues/263#issuecomment-7453561966).
+5. Prepared a [review packet](submission/README.md) with a script that generates a single-file `Solution.lean` using a locally authorized copy of the task. Running the command reproduced the exact bytes of the kernel-replayed standalone proof. Its SHA-256 was `50c8063077d54546951d52c6a07cb2ec427d28224bc99fcfcf57afa0c37c9367`.

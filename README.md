@@ -4,6 +4,8 @@ Qiwei Zhang
 
 [English](#english) · [中文](#中文) · [Reproduce the checks](#reproduce-the-checks)
 
+[Submission packet and single-file Lean build](submission/README.md)
+
 ## English
 
 **For classes that include two-body drives, the sharp worst-case threshold is $\omega=JN/\pi$ in cycles per unit time, or $\Omega=2NJ$ in angular frequency, with equality included in the upper guarantee.** Here $N$ is the number of sites, $J$ is the per-site interaction budget, and $\omega=1/T$ and $\Omega=2\pi/T$. With $\hbar=1$, $2NJ$ is also the largest instantaneous many-body energy width permitted by the budget. For every fixed body bound $k$, all drives with $NJT\le\pi$ on finite-dimensional sites admit an exact Hermitian Floquet logarithm with a uniformly bounded support-size-weighted interaction norm. For every $N\ge2$ and $NJT>\pi$, smooth nearest-neighbor qubit drives can force *every* exact logarithm to have unweighted per-site interaction strength at least $(\pi-O(N^{-1}))/T$. Thus the proposed uniform sublinear threshold fails for $k\ge2$. On-site drives alone admit a uniform bound at every frequency. [Physics Commons PC-5156](https://openrsi.foundation/openrsi-physics/#commons/p/PC-005156) · [Manuscript](paper.md)
