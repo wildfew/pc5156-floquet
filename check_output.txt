@@ -1,15 +1,72 @@
-PC-005156 checker record
+PC-005156 checker and Lean compilation records
 
-Official V1 input precheck on the initial manuscript submission
-The checker stopped before kernel comparison. The registered target is affirmative.
+Official Physics Commons checker
+Attempt 2 checked the earlier d6a4f0974ae3 submission and reported a rewrite error.
+https://github.com/OpenRSI-Foundation/physics-commons/issues/263#issuecomment-7455725428
+The current official target remains the affirmative sublinear_frequency_quasi_local_logarithm.
+The revised submission passed the registered checker file and text checks locally. Full local wrapper output:
+{"valid": false, "level": null, "milestone": null, "score": null, "message": "Lean environment not found at /opt/lean-env"}
 
-{"valid": false, "level": null, "milestone": null, "score": null, "message": "missing ../pc5156-floquet\\Solution.lean"}
+Independent Lean 4.35.0 check of the revised submission
+SHA-256 of submission/Solution.lean: 0693a07278241ba0ded102c09444d55fffdb466486445098984d1180808ff4c0
+The same file bytes are used in this submission. Full compiler output follows.
+https://github.com/wildfew/pc5156-floquet/actions/runs/47640802916
 
-Local Lean 4.36.0 check of the subsequent complete negative proof
-All 14 authored modules and the locally generated official definitions passed compilation and kernel replay.
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Mathlib commit: 56a005855ea17e0b0958f73ec801ae140b0a1679
+Submission commit: e46f69b4b823a516645ce55577d91b1c8c12511e
+Solution.lean Git blob: 096a5906a938e41e26562f7dde19494652397c4f
+'PC005156.universalNegativeTarget_of_negativeTarget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC005156.negativeTarget_of_linearCounterexamples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC005156.linearCounterexamples_of_homogeneousNormFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC005156.negativeTarget_of_homogeneousNormFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC005156.matrixEntry_norm_le_operatorNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC005156.ActsOn.entry_eq_zero_of_diff_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC005156.ActsOn.diagonal_eq_of_agrees_on_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC005156.ActsOn.empty_eq_smul_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC005156.centeredSum_norm_le_totalBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC005156.offDiagonalWitness_le_siteBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC005156.diagonalFlipWitness_le_twice_siteBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC005156.noQuasiLocalLogarithm_of_matrixWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC005156.ActsOn.mul_entry_eq_zero_of_diff_outside_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC005156.ActsOn.commute_of_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC005156.ActsOn.mul_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC005156.ActsOn.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC005156.ActsOn.commutator_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC005156.isPropagator_of_continuous_rhs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC005156.isPropagator_of_continuous_hamiltonian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC005156.PauliChain.bondPath_anticommutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC005156.PauliChain.bondPath_isComplement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC005156.PauliChain.skewBracket_chain_polarized_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC005156.PauliChain.exists_complement_chainPulses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC005156.PauliChain.exists_polarized_chainPulses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC005156.Witness.endpoint_gap_of_factored_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC005156.Witness.conjugation_path_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC005156.Witness.weighted_double_commutator_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC005156.Witness.hermitian_conjugation_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC005156.Witness.sine_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC005156.Witness.eventually_conjugation_edge_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC005156.Witness.eventually_small_centered_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC005156.Witness.resonant_tangent_contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Solution.lean:1891:12: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
 
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Solution.lean:1891:12: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'PC005156.noQuasiLocalLogarithm_of_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC005156.eventually_noQuasiLocalLogarithm_of_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC005156.negativeTarget_of_resonantTangentDrives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC005156.OnSitePhase.diagonal_eq_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC005156.OnSitePhase.polarized_phase_resonance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC005156.OnSitePhase.spin_flip_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC005156.OnSitePhase.spin_flip_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC005156.OnSitePhase.spin_flip_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC005156.OnSitePhase.spin_flip_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC005156.OnSitePhase.diagonal_edge_im' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC005156.OnSitePhase.diagonal_edge_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC005156.realizePulseSchedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PC005156.resonantTangentDriveFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
 'no_uniform_sublinear_threshold_qubits_two_body' depends on axioms: [propext, Classical.choice, Quot.sound]
 'no_uniform_sublinear_threshold_all_dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]
-
-See lean/VALIDATION.md and lean/AXIOMS.txt for the local results.
-An official negative verdict is pending registration of the corresponding target.
+Lean exit code: 0

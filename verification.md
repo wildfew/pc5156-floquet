@@ -1,6 +1,6 @@
 # Verification
 
-The complete negative proof for PC-005156 has since passed a local Lean 4.36.0 build and kernel replay. The notes below document the earlier numerical and access checks. The registered official comparator still targets the affirmative statement. [Current Lean verification and reproduction](lean/README.md)
+The submitted negative proof for PC-005156 compiles on Lean 4.35.0 with Mathlib v4.35.0. The registered official comparator still targets the affirmative statement. The notes below document the earlier numerical and access checks. [Current compiler output](check_output.txt) · [Reproduction](README.md#reproduce-the-checks)
 
 ## Reproduce the exact arithmetic checks
 

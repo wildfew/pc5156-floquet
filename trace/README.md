@@ -6,7 +6,7 @@ This is a public metadata export from the actual Codex coordinator session and 1
 
 ## Research and verification milestones
 
-1. The coordinator selected the open question on uniform sublinear frequencies. The analytical agents developed the all-branch resonance obstruction and the complementary endpoint bound. The initial numerical agents checked finite instances of branch lifting, Pauli control synthesis, and the periodic upper bound. [Research log](../../log.md) · [Numerical results](../../results)
+1. The coordinator selected the open question on uniform sublinear frequencies. The analytical agents developed the all-branch resonance obstruction and the complementary endpoint bound. The initial numerical agents checked finite instances of branch lifting, Pauli control synthesis, and the periodic upper bound. [Research log](../log.md) · [Numerical results](../results)
 2. The challenge was obtained with authorized access. The official V1 entry point on the manuscript package returned `valid=false` at the missing-file precheck. The registered theorem is affirmative. [Checker record](../check_output.txt)
 3. The formalization agents proved the Pauli tangent-word expansion, on-site resonant phases, periodic realization, and exact integral propagator. The checked obstruction applies to every Hermitian logarithm. The proof of `¬ PC005156.UniformSublinearThreshold 2 2` was compiled and kernel-replayed locally. [Proof](../lean/Solution.lean) · [Machine output](../lean/AXIOMS.txt)
 4. The proof release was posted to the existing issue. After the project fixed the outdated intake index, the automatic response queued the earlier pinned revision for the registered checker. [Proof update](https://github.com/OpenRSI-Foundation/physics-commons/issues/263#issuecomment-7453561966) · [Intake acknowledgment](https://github.com/OpenRSI-Foundation/physics-commons/issues/263#issuecomment-7454064150)
@@ -23,4 +23,4 @@ python scripts/verify_upper.py
 leanchecker --verbose Solution
 ```
 
-The exact final theorem names and their reported axioms are in the [Lean output](../lean/AXIOMS.txt). The standalone builder and input prerequisites are in the [submission instructions](../README.md).
+The exact final theorem names and their reported axioms are in the [Lean output](../lean/AXIOMS.txt). The standalone builder and input prerequisites are in the [modular proof documentation](../lean/README.md).
