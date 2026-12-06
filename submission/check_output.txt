@@ -1,11 +1,31 @@
-PC-005156 isolated submission check
+PC-005156 isolated submission check and standalone layout update
+
+Current submission layout
+
+The public negative proof is now at submission/Solution.lean and imports
+only Mathlib. Lean 4.36.0 compiled and kernel-replayed the file. A private
+audit proved equivalence between its model and the original authorized task
+definitions and checked the negative conclusion in that original model.
+
+'no_uniform_sublinear_threshold_qubits_two_body' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicModelAudit.thresholds_equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PublicModelAudit.authorized_task_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+The registered V1 entry point found submission/Solution.lean and reached
+its Lean environment check in the local Windows workspace.
+
+{"valid": false, "level": null, "milestone": null, "score": null, "message": "Lean environment not found at /opt/lean-env"}
+
+The official comparator still registers the affirmative theorem.
+
+Earlier read-only submission-folder reproduction
 
 Input layout
 Only the public submission folder was copied into an isolated directory.
 The Lean build used the authorized original challenge and the preinstalled
 Lean 4.36.0 / Mathlib toolchain.
 
-Current registered official V1 precheck
+V1 precheck before adding the standalone proof to the folder root
 The original entry point read the copied submission directory. This is its
 complete JSON output. It stopped before invoking the affirmative comparator.
 
