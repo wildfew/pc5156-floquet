@@ -1,5 +1,7 @@
 # Verification
 
+The complete negative proof for PC-005156 has since passed a local Lean 4.36.0 build and kernel replay. The notes below document the earlier numerical and access checks. The registered official comparator still targets the affirmative statement. [Current Lean verification and reproduction](lean/README.md)
+
 ## Reproduce the exact arithmetic checks
 
 From the repository root with Python 3.10 or later, run

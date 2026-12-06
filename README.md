@@ -1,4 +1,4 @@
-# PC-5156 · The sharp threshold for exact Floquet logarithms
+# PC-005156 · The sharp threshold for exact Floquet logarithms
 
 Qiwei Zhang
 
@@ -14,9 +14,9 @@ A homogeneous-field construction removes the site-by-site binary tuning. For $N\
 
 The main obstruction and its explicit pulse version choose waveforms for each size and can require extremely small pulse areas. Their stability guarantees are for each finite system. Fixed single-tone drives, size-independent bandwidth restrictions and typical heating behavior remain separate questions. The result concerns the exact period map on the full Hilbert space. [Main manuscript](paper.md) · [Explicit pulse construction](constructive.md) · [Source notes](sources.md)
 
-The Python code checks finite examples, and the analytical proofs await independent review. The public catalogue lists an affirmative Lean *target* and still marks the problem open. The task and checker files again returned HTTP 401 on anonymous retrieval, leaving their exact scope unverified. The official checker is unrun. [Verification record](verification.md)
+Lean 4.36.0 locally checked and kernel-replayed the complete negative proof for two-level sites and two-body terms. The proof uses the official definitions and includes the periodic pulse schedule and its exact propagator. The official comparator currently registers the affirmative existence statement. The public submission awaits a response about expert review and a negative comparator target. [Lean proof and reproduction](lean/README.md) · [Physics Commons submission](https://github.com/OpenRSI-Foundation/physics-commons/issues/263)
 
-Codex coordinated three GPT-6.2 Sol subagents at high reasoning effort during the original work and three in the same configuration during the revision. The research log records the proof and verification steps. [Research log](log.md) · [Unpublished English issue draft](issue.md)
+Codex coordinated GPT-6.2 Sol subagents at high reasoning effort for the original research, the revision, and the Lean formalization. The research log records the initial mathematical and numerical work. [Research log](log.md)
 
 ## 中文
 
@@ -28,9 +28,9 @@ Codex coordinated three GPT-6.2 Sol subagents at high reasoning effort during th
 
 主反例及其显式脉冲版本按系统尺寸选择驱动，可能需要很小的脉冲面积。稳定性估计针对给定有限系统。固定单频驱动、与尺寸无关的带宽约束以及典型热化行为仍是独立问题。本文研究整个希尔伯特空间上的精确周期传播子。[显式脉冲构造](constructive.md) · [文献说明](sources.md)
 
-代码检验有限尺寸例子，普遍结论由解析证明给出，尚待独立评审。官方目录列出的是肯定方向的 Lean 验证目标，题目仍标记为开放。匿名复查任务和校验器文件仍返回 HTTP 401，正式题面范围尚未核实，官方校验器未运行。[验证记录](verification.md)
+二能级格点和二体相互作用的完整否定证明已在本地通过 Lean 4.36.0 编译和内核复检。证明使用官方定义，包含周期脉冲及其精确传播子。官方校验器当前登记的目标是肯定方向。公开投稿已请求专家评审和否定校验目标。[Lean 证明与复现](lean/README.md) · [Physics Commons 投稿](https://github.com/OpenRSI-Foundation/physics-commons/issues/263)
 
-Codex 在原始研究和本轮修订分别协调了三个以高推理强度运行的 GPT-6.2 Sol 子代理。[研究日志](log.md) · [未发布的英文议题草稿](issue.md)
+原始研究、修订和 Lean 形式化使用了高推理强度的 GPT-6.2 Sol 子代理。[研究日志](log.md)
 
 ## Reproduce the checks
 
